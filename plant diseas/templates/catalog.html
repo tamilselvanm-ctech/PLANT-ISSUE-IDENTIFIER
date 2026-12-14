@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Encyclopedia | 38 Crop Health Conditions</title>
+    <meta name="description" content="Explore the comprehensive PlantVillage catalog of 38 plant diseases and healthy foliar profiles across tomato, potato, apple, corn, grape, peach, and more.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="catalogNavbar">
+        <div class="nav-brand">
+            <div class="brand-icon">🌿</div>
+            <div>
+                <span>PlantGuard AI</span>
+                <span class="brand-badge">Catalog</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link"><span>🔬</span> Diagnostics</a>
+            <a href="/catalog" class="nav-link active"><span>📚</span> Disease Library</a>
+            <a href="/api/diseases" target="_blank" class="nav-link"><span>⚡</span> API</a>
+            <a href="/" class="nav-cta">Back to Scanner</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="catalog-header">
+            <div>
+                <h1 style="font-size: 2.2rem; font-weight: 800; color: #fff;">Crop Disease Encyclopedia</h1>
+                <p style="color: var(--text-muted); font-size: 1rem; margin-top: 0.25rem;">
+                    Showing {{ total_count }} documented conditions with pathogens, symptoms, and agronomic management protocols.
+                </p>
+            </div>
+            <div>
+                <input type="text" id="catalogSearch" class="search-input" placeholder="🔍 Search disease, crop, or pathogen..." aria-label="Search Catalog">
+            </div>
+        </div>
+
+        <!-- Crop Filter Pills -->
+        <div class="crop-pills">
+            <button type="button" class="pill-btn {% if selected_crop == 'all' %}active{% endif %}" data-crop="all">All Crops ({{ crops|length }})</button>
+            {% for crop in crops %}
+            <button type="button" class="pill-btn {% if selected_crop == crop %}active{% endif %}" data-crop="{{ crop }}">{{ crop }}</button>
+            {% endfor %}
+        </div>
+
+        <!-- Disease Cards Grid -->
+        <div class="disease-grid">
+            {% for class_id, info in diseases.items() %}
+            <div class="disease-card" data-crop="{{ info.crop }}">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                        <span class="disease-card-crop">{{ info.crop }}</span>
+                        {% if info.is_healthy %}
+                        <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700;">Healthy</span>
+                        {% else %}
+                        <span style="font-size: 0.75rem; background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700;">{{ info.severity }}</span>
+                        {% endif %}
+                    </div>
+                    <h2 class="disease-card-title">{{ info.condition }}</h2>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.75rem;"><strong>Pathogen:</strong> {{ info.pathogen }}</p>
+                    <p class="disease-card-summary">{{ info.summary }}</p>
+                </div>
+                <div>
+                    <a href="/disease/{{ class_id }}" class="btn-secondary" style="width: 100%; justify-content: center; font-size: 0.85rem;">
+                        View Treatment Protocols →
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>PlantGuard AI • Powered by PlantVillage Dataset (87,000+ Leaf Images)</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
